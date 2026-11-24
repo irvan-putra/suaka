@@ -30,3 +30,7 @@ This repository holds the planning README and the static website (in `site/`, de
 ![Illustration of market stalls with blank signs, one sign being hung.](assets/illustrations/market-stalls.png)
 
 *Illustrative artwork only. This is not a working domain-registration or customer flow.*
+
+---
+
+Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
