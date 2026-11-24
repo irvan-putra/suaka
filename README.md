@@ -2,7 +2,7 @@
 
 An early-stage project exploring independent alternatives to major technology platforms.
 
-**Website:** https://irvan-putra.github.io/suaka/ - concept preview plus the domain automation research and planned customer wizard ([guide](https://irvan-putra.github.io/suaka/guide/)).
+**Website:** https://vanipy.com/suaka/ - concept preview plus the domain automation research and planned customer wizard ([guide](https://vanipy.com/suaka/guide/)).
 
 ## Concept
 
