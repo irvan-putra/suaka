@@ -31,7 +31,6 @@ The initial business idea is to let people purchase domain names through the Por
 
 Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
 
-
 ## Roadmap
 
 ### Status
