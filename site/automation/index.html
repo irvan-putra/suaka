@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suaka domains can be automated - research</title>
+<meta name="description" content="Research on whether Suaka can register and manage customer domains through the Porkbun API without owning them: the three ownership models, the customer wizard, account limits and what stays manual.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="../">Suaka</a>
+    <nav>
+      <a href="../guide/">Domain guide</a>
+      <a href="https://github.com/irvan-putra/suaka">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="badge planned">Research - not implemented</span>
+    <h1>Suaka domains can be automated</h1>
+    <p class="lede">Porkbun's API registers and manages domains end to end, so Suaka never has to own customer domains. The cleanest setup: each customer owns their domain, and Suaka runs the DNS with their approval.</p>
+    <p class="muted">Research, 16 November 2026. Every figure and capability below was re-checked on 21 December 2026; the few things carried forward are listed at the end. A shorter summary of the same research is in the <a href="../guide/">domain automation guide</a>.</p>
+  </div>
+
+  <figure>
+    <img src="../assets/illustrations/market-stalls.png" alt="Illustration of market stalls with blank signs, one sign being hung" style="max-width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">
+    <figcaption class="muted" style="font-size:0.85rem;margin-top:8px">Illustrative artwork made for this page.</figcaption>
+  </figure>
+
+  <section>
+    <h2>The short answer</h2>
+    <p><strong>Domain creation is fully automatable through Porkbun's API. The real design question is whose account the domain lives in.</strong></p>
+    <p>One API call registers a domain, paid from prepaid account credit, USDC, or a card hold. The account needs a verified email and phone, each order is capped at $100, and API spending is limited to $100 a month until the account holder raises it. Premium names can only be bought on the website.</p>
+    <p>So "we must own it for them" is not forced on Suaka. Automation works in every ownership model, including one where Suaka owns nothing.</p>
+  </section>
+
+  <section>
+    <h2>Who owns what</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>1. Customer's own account</h3>
+        <div class="ref"><span class="badge ok">Cleanest</span></div>
+        <p>Recommended. The customer registers and owns their domain from day one. Suaka automates DNS through approval links (DNS Connect: the customer approves each change set, so Suaka holds no standing access) or a DNS-scoped API key the customer grants (standing access limited to DNS, revocable). No password sharing either way.</p>
+      </div>
+      <div class="card">
+        <h3>2. Suaka's account, then handover</h3>
+        <div class="ref"><span class="badge">Manual handover</span></div>
+        <p>Suaka registers the domain over the API in its own account, then pushes it free to the customer's Porkbun account. The customer accepts by email within 72 hours. Until the push completes, Suaka controls the domain.</p>
+      </div>
+      <div class="card">
+        <h3>3. Suaka subaccounts</h3>
+        <div class="ref"><span class="badge">Suaka keeps control</span></div>
+        <p>Register in Suaka's parent account and push the domain into a per-customer subaccount with its own login. The customer manages DNS and hosting, but Suaka keeps ownership and transfer control.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>Keep three things separate.</strong> The domain's registrant (its legal owner details), the registrar account that controls it, and who can edit its DNS are three different things. DNS can be fully automated without Suaka owning or controlling anything.</p>
+    </div>
+    <div class="callout warn">
+      <p><strong>If Suaka buys for customers.</strong> Porkbun's registration agreement explicitly allows buying a domain on a third party's behalf, with conditions: the customer must accept Porkbun's agreement, Suaka must keep evidence of that acceptance for at least 3 years, and Suaka must not present itself as a registrar. That applies to models 2 and 3.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The customer wizard</h2>
+    <p>For the recommended model, the customer-facing steps are short, and most of them are one-time:</p>
+    <ol class="steps">
+      <li>Suaka sends a signup invite. Porkbun's API hands out one-time invite links and lets Suaka check when the customer finished signing up.</li>
+      <li>The customer creates their Porkbun account: username, password, and a primary email that is unique across Porkbun. They enter their own contact details, which become the domain's owner details (changeable per domain).</li>
+      <li>The customer verifies their email and phone number. Both are required before any registration.</li>
+      <li>The customer adds a payment method or account credit.</li>
+      <li>The customer searches and registers their domain. WHOIS privacy turns on automatically where the TLD supports it.</li>
+      <li>The customer connects the domain to Suaka: they approve Suaka's DNS Connect request (it shows exactly which records will change, and they can undo for 30 days), or they grant Suaka's app a DNS-only API key (standing access limited to DNS, revocable).</li>
+    </ol>
+    <div class="callout">
+      <p><strong>Registration itself: two ways.</strong> The steps above have the customer buy the domain themselves, which needs no granted authority. The alternative: the customer grants Suaka's app an API key with purchase permission and keeps the account verified and funded (credit, or a saved card with auto top-up). Suaka's system can then register the domain inside the customer's account, so they own it from the first second without doing the checkout. Email and phone verification can also be finished through the API with codes the customer reads out. DNS automation is a separate, lighter grant either way.</p>
+    </div>
+    <div class="callout warn">
+      <p><strong>What stays manual.</strong> In the basic path above, the customer's own steps are sign-up, email and phone verification, adding a payment method, and registering the domain, plus each DNS approval. With the delegated purchase grant described above, registration can also run through the API; sign-up, verification, payment and approvals always stay with the customer.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Testing with multiple accounts</h2>
+    <p><strong>Whether one person may run several independent Porkbun accounts is not settled by any first-party text we found. Treat it as unconfirmed until Porkbun says so.</strong></p>
+    <p>What the first-party material shows: the signup page asks for a primary email that is unique across accounts and says one backup email can be shared across multiple accounts, which implies multiple accounts exist; subaccounts are an officially supported feature for extra accounts under one login; and the registration agreement, product terms and abuse policy we checked neither permit nor prohibit several independent accounts, and say nothing about same-person testing. A Reddit poster identifying as Porkbun staff wrote in June 2026 that "multiple accounts are fine on our end", but Reddit cannot verify that identity, so it is a hint, not policy.</p>
+    <p>What that means in practice: the free sandbox covers all integration testing with no real accounts and no real charges, so the question never arises there. For real production-shape runs, subaccounts under the main account are the officially documented route. Separate independent accounts are the unresolved part: they may well work, but that is inference plus an unverified comment, not a confirmed permission, and anti-abuse or promo-abuse rules are a separate question from account count. Free or cheap-TLD domains for human testers stay relevant only for true end-to-end UX passes.</p>
+    <div class="callout warn">
+      <p><strong>Practical notes.</strong> Each account needs its own primary email plus email and phone verification. A brand-new account must complete ID verification before it can receive a pushed domain.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Worth knowing</h2>
+    <ul class="plain">
+      <li><strong>Order and monthly caps.</strong> $100 maximum per API order, and $100 per month of API spending until the account holder raises the limit on the website. Fine for early customers; plan the raise before volume grows.</li>
+      <li><strong>Handover is dashboard-only.</strong> Pushing a domain to another account has no public API endpoint. In the handover model, that step stays a manual click plus the customer's email acceptance.</li>
+      <li><strong>DNS Connect needs approval.</strong> Suaka registers once as a DNS Connect client, and Porkbun reviews the application name customers will see on the approval page.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul class="plain">
+      <li><a href="https://porkbun.com/api/json/v3/documentation">Porkbun API documentation</a></li>
+      <li><a href="https://porkbun.com/llms.txt">API overview for agents (llms.txt)</a></li>
+      <li><a href="https://porkbun.com/llms/guides/connect-a-service-to-porkbun-dns">DNS Connect guide</a></li>
+      <li><a href="https://kb.porkbun.com/article/72-how-to-push-a-domain-into-another-account">Pushing a domain to another account</a></li>
+      <li><a href="https://kb.porkbun.com/article/182-subaccounts-guide">Subaccounts</a> and <a href="https://kb.porkbun.com/article/242-subaccounts-vs-authorized-users">subaccounts vs authorized users</a></li>
+      <li><a href="https://www.reddit.com/r/PorkBun/comments/1ucdlsi/multiple_accounts_issues_in_future/">Post claiming to be Porkbun staff (unverified)</a></li>
+      <li><a href="https://porkbun.com/legal/agreement/domain_name_registration_agreement">Domain Name Registration Agreement</a></li>
+      <li><a href="https://porkbun.com/legal/agreement/customer_service_abuse_policy">Customer service abuse policy</a></li>
+      <li><a href="https://porkbun.com/account/create?createNew=1">Porkbun signup page</a></li>
+      <li><a href="https://porkbun.com/api/json/v3/spec">OpenAPI spec (version 3.145 when checked)</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What was re-checked, and what is carried forward</h2>
+    <p>Re-checked on 21 December 2026 against Porkbun's own pages and the API spec (version 3.145):</p>
+    <ul class="plain">
+      <li>$100 cap per API order, and the $100 a month default API spending limit that only the account holder can raise on the website.</li>
+      <li>Premium names website-only, and an account's first registration allowed over the API.</li>
+      <li>Email and phone verification required before registering; payment by prepaid credit, USDC, or a card hold.</li>
+      <li>The free sandbox with <code>pk1_sb_</code> keys and fake credit, including instant sandbox keys without an account.</li>
+      <li>Invites: the API creates an account registration invite and checks its status (<code>/account/invite</code>, <code>/account/inviteStatus</code>).</li>
+      <li>DNS Connect: no password handling, no standing access, HS256-signed requests, every application reviewed, and the customer's 30-day revert from the emailed link.</li>
+      <li>The DNS-scoped API key: the customer approves a key limited to the <code>dns</code> scope through the PKCE handoff, and it stands until revoked.</li>
+      <li>Account push: dashboard only, 72-hour email acceptance, ID verification for new accounts, and no public API endpoint for the push (the spec lists none).</li>
+      <li>Subaccounts: officially documented, and a subaccount cannot push or transfer a domain or generate authorization codes, so the parent keeps transfer control. The parent account needs a verified email and phone before it can create one.</li>
+      <li>Buying on a third party's behalf: must not present as a registrar, must obtain each customer's acceptance, and must keep evidence for at least 3 years.</li>
+      <li>Signup: primary email unique across all accounts, one backup email may be shared across accounts.</li>
+      <li>The abuse policy still says nothing about how many accounts a person may hold.</li>
+    </ul>
+    <p>Carried forward unverified: the Reddit reply. The post and the reply are still there, but Reddit cannot confirm that the account belongs to Porkbun staff, so it stays a hint. Everything else on this page was re-read today.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Checked 16 November 2026 against Porkbun's current documentation, and re-checked 21 December 2026 as listed above. Research only: no accounts, domains or purchases were made.</p>
+    <p><a href="../">Back to Suaka</a> &middot; <a href="../guide/">Domain automation guide</a> &middot; <a href="https://github.com/irvan-putra/suaka">github.com/irvan-putra/suaka</a></p>
+  </div>
+</footer>
+
+<p class="ai-disclosure" style="font:12px/1.5 system-ui,sans-serif;text-align:center;padding:12px 16px;margin:20px auto;max-width:70ch">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
+</body>
+</html>

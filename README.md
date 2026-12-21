@@ -2,7 +2,7 @@
 
 An early-stage project exploring independent alternatives to major technology platforms.
 
-**Website:** https://vanipy.com/suaka/ - concept preview plus the domain automation research and planned customer wizard ([guide](https://vanipy.com/suaka/guide/)).
+**Website:** https://vanipy.com/suaka/ - concept preview, the full [domain automation research](https://vanipy.com/suaka/automation/) and the planned customer wizard ([guide](https://vanipy.com/suaka/guide/)).
 
 ## Concept
 
@@ -17,6 +17,7 @@ The initial business idea is to let people purchase domain names through the Por
 
 ## Research notes
 
+- [Domains can be automated](site/automation/index.html) - the full research page, also served at https://vanipy.com/suaka/automation/: the three ownership models, the customer wizard, account limits, and which figures were re-checked on 21 December 2026.
 - [Porkbun API and DNS documentation](docs/research/porkbun-api-and-dns-docs.md) - a bounded reading of Porkbun’s public API, DNS Connect and account-transfer documentation; no account, API call, domain or DNS change was made.
 - [Porkbun list prices for common domain endings](docs/research/porkbun-tld-price-snapshot-2026-11-16.md) - a dated price snapshot; check current prices before buying.
 
