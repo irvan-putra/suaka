@@ -38,3 +38,7 @@ Built with AI assistance (Instinct and others). Not everything has been reviewed
 
 
 This repository holds the planning README and the static website (in `site/`, deployed to GitHub Pages via Actions). No products, domain purchases, hosting services, or API integrations are implemented.
+
+### Next
+
+- [Keep the domain automation research current](https://github.com/irvan-putra/suaka/issues/1), with the [published research page](https://vanipy.com/suaka/automation/) as the source.
