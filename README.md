@@ -42,3 +42,5 @@ This repository holds the planning README and the static website (in `site/`, de
 ### Next
 
 - [Keep the domain automation research current](https://github.com/irvan-putra/suaka/issues/1), with the [published research page](https://vanipy.com/suaka/automation/) as the source.
+- [#1 Keep the domain automation research current](https://github.com/irvan-putra/suaka/issues/1)
+- [#2 Coverage: there is no page script to measure here](https://github.com/irvan-putra/suaka/issues/2)
